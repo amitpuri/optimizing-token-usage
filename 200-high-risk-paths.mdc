@@ -1,0 +1,27 @@
+---
+description: Guardrails for auth, billing, and migration code
+globs:
+  - "src/api/auth/**"
+  - "src/billing/**"
+  - "**/migrations/**"
+alwaysApply: false
+---
+
+# High-risk paths
+
+<!--
+  This only enters context when the agent is actually editing a file
+  matching one of the globs above — not on every request like
+  000-project.mdc. That's the entire point of using a scoped rule
+  instead of adding "oh, and be careful with billing code" to the
+  always-apply file: the tax is paid only when it's relevant.
+-->
+
+- Never modify a migration file that has already been merged — create a
+  new migration instead, even to fix a mistake in the previous one.
+- Any change touching `src/billing/**` requires a corresponding test in
+  the same PR; do not mark the task complete without one.
+- Auth changes must not weaken an existing check (session validation,
+  role checks, rate limiting) without an explicit instruction to do so.
+- Flag, but do not silently fix, any hardcoded credential or API key you
+  encounter in these paths — report it and stop.

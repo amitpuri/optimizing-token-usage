@@ -1,0 +1,29 @@
+---
+description: Project overview and pointer to canonical rules
+alwaysApply: true
+---
+
+# Project Rules — Entry Point
+
+<!--
+  Cursor loads this on every request (alwaysApply: true), so keep it
+  minimal. Broad, human-readable operating context (architecture map,
+  ownership, "do not touch" zones, conventions) belongs in AGENTS.md —
+  don't duplicate it here. This file exists only to point at it and to
+  hold the handful of things that genuinely apply to every single
+  request regardless of which files are touched.
+-->
+
+See `AGENTS.md` at the project root for conventions, commands, and
+guardrails.
+
+## Always true, regardless of task
+
+- [Package manager] only — never fall back to another one even if a
+  lockfile for it appears.
+- Stop and report on the first failing test or build error rather than
+  attempting speculative fixes.
+
+For anything file-specific or directory-specific, add a **scoped** rule
+(with real `globs`) instead of adding another paragraph here — see
+`200-high-risk-paths.mdc` for the pattern.
